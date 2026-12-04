@@ -1,11 +1,11 @@
 ---
 title: "Keyoxideを使おう"
-description: "hydrogen Advent Calender 2026 day2"
-pubDate: "2026-12-02T23:48"
+description: "hydrogen Advent Calender 2026 day4"
+pubDate: "2026-12-05T00:12"
 tags: ["hydrogen Advent Calender 2026", "OpenPGP", "Keyoxide"]
 ---
 
-この記事は[hydrogen Advent Calender 2026](https://adventar.org/calendars/12728)の2日目の記事です。
+この記事は[hydrogen Advent Calender 2026](https://adventar.org/calendars/12728)の4日目の記事です。
 
 ## KeybaseとKeyoxide
 
