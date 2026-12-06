@@ -2,8 +2,28 @@
 title: "他人のOpenPGP鍵に署名する手順"
 description: "hydrogen Advent Calender 2026 day5"
 pubDate: "2026-12-05T23:48"
+update: "2026-12-06T00:20"
 tags: ["hydrogen Advent Calender 2026", "GPG", "OpenPGP"]
 ---
+
+<style>
+ol {
+  counter-reset: item;
+  list-style: none;
+  padding-left: 2rem;
+}
+
+ol > li {
+  counter-increment: item;
+}
+
+ol > li::before {
+  content: counters(item, ".") ". ";
+  margin-left: -2rem;
+  display: inline-block;
+  min-width: 2rem;
+}
+</style>
 
 この記事は[hydrogen Advent Calender 2026](https://adventar.org/calendars/12728)の5日目の記事です。
 
@@ -15,11 +35,11 @@ tags: ["hydrogen Advent Calender 2026", "GPG", "OpenPGP"]
 
 1. 署名したい公開鍵を入手し、`gpg --import <公開鍵のファイル名>`などで手元にインポートする
 1. 本人確認を行い、公開鍵に記された名前の人物が実際にその公開鍵の所有者であることを確認する
-  1. この時、公開鍵のfingerprintが本人所有の鍵のfingerprintと一致していることを確認する
+    1. この時、公開鍵のfingerprintが本人所有の鍵のfingerprintと一致していることを確認する
 1. `gpg -u <署名に利用する鍵のID> --edit-key <公開鍵のfingerprint>`を実行して対話モードに入る
 1. `sign`コマンドを実行して署名を行う
-  1. もし、相手が十分に信用できる紹介者であれば`tsign`をしてもよい
-  1. また、署名にどのようにして本人確認したのかといった情報を埋め込みたいときはnotationを利用して注釈を付与することもできる
+    1. もし、相手が十分に信用できる紹介者であれば`tsign`をしてもよい
+    1. また、署名にどのようにして本人確認したのかといった情報を埋め込みたいときはnotationを利用して注釈を付与することもできる
 1. `save`コマンドを実行して署名を保存する
 1. `gpg -a --export <公開鍵のfingerprint> | gpg -r <相手の公開鍵のfingerprint> -u <署名に利用する鍵のID> --encrypt --sign`を実行して署名済みの公開鍵を暗号化して出力する
 1. 出力したものを**公開鍵に記されたメールアドレス**宛てに送信する
