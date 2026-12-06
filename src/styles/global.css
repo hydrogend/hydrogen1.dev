@@ -160,3 +160,20 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+ol {
+  counter-reset: item;
+  list-style: none;
+  padding-left: 2rem;
+}
+
+ol > li {
+  counter-increment: item;
+}
+
+ol > li::before {
+  content: counters(item, ".") ". ";
+  margin-left: -2rem;
+  display: inline-block;
+  min-width: 2rem;
+}
